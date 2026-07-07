@@ -1,0 +1,38 @@
+# -------------------------------------------------------------------
+# 실 서비스 운영시 datasource 및 agent 설정은 서버 내 config.yaml 을 사용합니다.
+# -------------------------------------------------------------------
+spring:
+  datasource:
+    url: jdbc:h2:mem:od_agent;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+  task:
+    scheduling:
+      shutdown:
+        await-termination: true
+        await-termination-period: 30s
+      pool:
+        size: 1
+
+server:
+  shutdown: graceful
+
+agent:
+  polling:
+    enabled: false
+    interval-millis: 5000
+    limit: 100
+    thread-pool-size: 5

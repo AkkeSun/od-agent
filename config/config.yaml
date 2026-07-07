@@ -1,0 +1,38 @@
+# =============================================================================
+# od-agent 실행 설정 파일
+# -----------------------------------------------------------------------------
+# 표준 spring.datasource.* 키를 그대로 사용하므로, DB 종류에 맞는 JDBC URL 과 드라이버 클래스명을
+# 직접 적어준다. 아래는 MySQL 예시이며, 다른 DB 는 참고용 예시를 주석으로 덧붙였다.
+# =============================================================================
+
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/od_agent?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Seoul
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: username
+    password: password
+    hikari:
+      # 커넥션 풀 최대 사이즈
+      maximum-pool-size: 10
+
+    # --- 다른 DB 를 쓰는 경우 url / driver-class-name 만 아래 예시로 교체 ---
+    # MariaDB    : jdbc:mariadb://127.0.0.1:3306/od_agent?useUnicode=true&characterEncoding=utf-8
+    #              driver-class-name: org.mariadb.jdbc.Driver
+    # Oracle     : jdbc:oracle:thin:@//127.0.0.1:1521/SERVICE_NAME
+    #              driver-class-name: oracle.jdbc.OracleDriver
+    # MS SQL     : jdbc:sqlserver://127.0.0.1:1433;databaseName=od_agent;encrypt=false
+    #              driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    # PostgreSQL : jdbc:postgresql://127.0.0.1:5432/od_agent
+    #              driver-class-name: org.postgresql.Driver
+
+# 폴링 에이전트 설정
+agent:
+  polling:
+    # 에이전트 실행 유무 (true/false)
+    enabled: false
+    # 에이전트 실행 주기 (ms)
+    interval-millis: 5000
+    # 폴링 1회당 마킹/조회 건수 제한
+    limit: 100
+    # 작업 처리용 고정 스레드풀 크기
+    thread-pool-size: 5
